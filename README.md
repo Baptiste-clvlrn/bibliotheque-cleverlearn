@@ -9,7 +9,6 @@ V3 Cloudflare-ready : catalogue client protégé par clés d’accès côté ser
 - `functions/api/*.js` : Cloudflare Pages Functions pour clés, validation, logs et demandes.
 - `data/parcours.csv` : source des parcours avec colonnes `id,titre,matiere,cursus,duree,description,notions_file`.
 - `data/notions/*.md` : aperçu des notions, avec titres `#`, sections `##` et items `-`.
-- `wrangler.toml` : configuration Pages/KV à compléter avec les IDs KV.
 
 ## Déploiement Cloudflare Pages
 
@@ -31,15 +30,6 @@ Ajouter :
 
 - Variable binding : `CLEVERLEARN_KV`
 - Namespace : celui créé à l’étape précédente
-
-Ou compléter `wrangler.toml` :
-
-```toml
-[[kv_namespaces]]
-binding = "CLEVERLEARN_KV"
-id = "VOTRE_KV_ID_PROD"
-preview_id = "VOTRE_KV_ID_PREVIEW"
-```
 
 ### 4. Ajouter le code admin côté serveur
 
