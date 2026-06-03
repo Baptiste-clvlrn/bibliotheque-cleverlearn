@@ -1,0 +1,12 @@
+id,titre,matiere,cursus,duree,description,notions_file
+math-remise-niveau,Mathématiques - fondamentaux,Mathématiques,École ingénieur,10h,Reprendre les fondamentaux mathématiques pour homogénéiser les niveaux avant l'entrée en cursus.,math-remise-niveau.md
+phy-remise-niveau,Physique - fondamentaux,Physique,École ingénieur,10h,Reprendre les fondamentaux de la physique pour homogénéiser les niveaux avant l'entrée en cursus.,phy-remise-niveau.md
+python-initiation,Python - Initiation,Informatique,Bachelor|École d'ingénieur|Master,10h,Découvrir la programmation Python avec des exercices progressifs et des applications concrètes.,python-initiation.md
+math-fonda-commerce,Mathématiques - fondamentaux,Mathématiques,"École de commerce|BTS comptabilité/gestion",10h,Reprendre les fondamentaux mathématiques pour homogénéiser les niveaux avant l'entrée en cursus.,math-fonda-commerce.md
+finance-fonda,Finance - fondamentaux,Finance,École de commerce|Bachelor|Master,8h,Comprendre les principaux états financiers et les indicateurs de base avant les cours avancés.,finance-fonda.md
+compta-fonda,Comptabilité - fondamentaux,Comptabilité,École de commerce|Bachelor|Master,8h,Comprendre les principes de base de la comptabilité avant les cours avancés.,compta-fonda.md
+excel-deb,Excel - débutant,Excel,École de commerce|Bachelor|Master|École ingénieur,6h,Découvrir le langage et le format Excel.,excel-deb.md
+excel-av,Excel avancé,Excel,École de commerce|Bachelor|Master|École ingénieur,6h,Approfondir le langage et le format Excel.,excel-av.md
+anglais-pro,Anglais,Anglais,École de commerce|Bachelor|Master|École ingénieur,6h,Acquérir un niveau d'anglais satisfaisant pour les études et le monde professionnel.,anglais-pro.md
+fr-pro,Français - professionnel,Français,École de commerce|Bachelor|Master|École ingénieur,6h,Acquérir un niveau de français oral et écrit pour les études et le monde professionnel.,fr-pro.md
+anglais-TOIEC-prepa,Anglais TOEIC,Anglais,École de commerce|Bachelor|Master|École ingénieur,8h,S'entraîner au passage de l'examen du TOEIC.,anglais-TOIEC-prepa.md

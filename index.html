@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Bibliothèque Cleverlearn — Parcours sur étagère</title>
+    <meta name="description" content="Bibliothèque Cleverlearn de parcours sur étagère : explorez, filtrez et demandez plus d’informations sur les parcours qui vous intéressent.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="accessDenied" class="access-denied glass-panel">
+        <div class="brand-mark"><i class="fa-solid fa-lock"></i></div>
+        <h1>Accès réservé</h1>
+        <p>Cette bibliothèque est accessible via un lien personnalisé ou une clé d'accès transmise par Cleverlearn.</p>
+        <form id="accessKeyForm" class="request-form" style="margin-top:1rem">
+            <input id="manualAccessKey" class="input" placeholder="Entrer une clé d'accès" autocomplete="off">
+            <button class="btn btn-primary" type="submit"><i class="fa-solid fa-unlock"></i>Accéder</button>
+            <div id="accessKeyNotice" class="notice">Clé invalide.</div>
+        </form>
+    </div>
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+
+    <div class="page-wrapper">
+        <header class="site-header">
+            <a class="brand" href="#"><span class="brand-mark"><i class="fa-solid fa-layer-group"></i></span><span>Bibliothèque Cleverlearn</span></a>
+            <nav class="header-nav">
+                <a href="#bibliotheque">Parcours</a>
+                <a href="#demande">Demande d'information</a>
+            </nav>
+            <a class="btn btn-primary" href="#demande"><i class="fa-solid fa-cart-shopping"></i><span id="cartCountTop">0 parcours</span></a>
+        </header>
+
+        <section class="hero hero-compact glass-panel">
+            <div>
+                <h1>Parcours <span class="gradient-text">sur étagère.</span></h1>
+                <p class="hero-subtitle">Explorez nos parcours sur étagère, filtrez selon vos besoins et sélectionnez ceux sur lesquels vous souhaitez être renseigné.</p>
+            </div>
+            <div class="hero-card hero-card-compact glass-panel">
+                <div class="metric"><strong id="metricCourses">—</strong><span>parcours disponibles</span></div>
+            </div>
+        </section>
+
+        <section id="bibliotheque" class="section">
+
+            <div class="library-layout">
+                <aside class="filters glass-panel">
+                    <div class="filter-group">
+                        <label for="searchInput">Recherche large</label>
+                        <input id="searchInput" class="input" type="search" placeholder="Ex : data, entretien, bilan, Python...">
+                    </div>
+                    <div class="filter-group">
+                        <label for="matiereFilter">Matière</label>
+                        <select id="matiereFilter"><option value="">Toutes</option></select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="cursusFilter">Cursus</label>
+                        <select id="cursusFilter"><option value="">Tous</option></select>
+                    </div>
+                    <div class="filter-actions">
+                        <button class="btn btn-secondary" id="resetFilters" type="button">Réinitialiser</button>
+                    </div>
+                </aside>
+
+                <main>
+                    <div class="results-head">
+                        <span id="resultCount">Chargement...</span>
+                        <span>Sélectionnez les parcours qui vous intéressent</span>
+                    </div>
+                    <div id="cardsGrid" class="cards-grid"></div>
+
+                    <div id="demande" class="cart-panel glass-panel">
+                        <div class="section-eyebrow">Demande d'information</div>
+                        <h2>Parcours sélectionnés</h2>
+                        <p>Sélectionnez un ou plusieurs parcours, puis laissez vos coordonnées. Nous reviendrons vers vous avec les informations adaptées à votre contexte.</p>
+                        <div id="cartItems" class="cart-items"></div>
+                        <form id="requestForm" class="request-form">
+                            <div class="form-row">
+                                <input class="input" name="name" placeholder="Nom et prénom" required>
+                                <input class="input" name="phone" placeholder="Téléphone" required>
+                            </div>
+                            <div class="form-row">
+                                <input class="input" name="school" placeholder="École / établissement">
+                                <input class="input" name="students" type="number" min="1" placeholder="Nombre d'étudiants" required>
+                            </div>
+                            <textarea name="message" rows="3" placeholder="Message optionnel : contexte, rentrée, matière prioritaire..."></textarea>
+                            <button class="btn btn-primary" type="submit"><i class="fa-solid fa-paper-plane"></i>Valider la demande</button>
+                            <div id="formNotice" class="notice">Votre demande a bien été prise en compte. Nous revenons vers vous rapidement.</div>
+                        </form>
+                    </div>
+                </main>
+            </div>
+        </section>
+
+        <footer class="site-footer">© 2026 Cleverlearn — Bibliothèque de parcours sur étagère.</footer>
+    </div>
+
+    <div id="courseModal" class="modal" aria-hidden="true">
+        <div class="modal-card glass-panel">
+            <div class="modal-head">
+                <div><div class="section-eyebrow">Aperçu du parcours</div><h2 id="modalTitle">Parcours</h2></div>
+                <button id="closeModal" class="icon-btn" type="button" aria-label="Fermer"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <p id="modalDescription"></p>
+            <div id="modalMeta" class="course-meta"></div>
+            <div id="modalNotions" class="notions">Chargement des notions...</div>
+            <div class="course-actions" style="margin-top:1rem"><button id="modalAdd" class="btn btn-primary" type="button"><i class="fa-solid fa-cart-plus"></i><span>Ajouter à ma demande</span></button></div>
+        </div>
+    </div>
+
+    <script src="scripts/app.js"></script>
+</body>
+</html>

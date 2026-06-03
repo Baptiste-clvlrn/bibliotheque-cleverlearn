@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Cleverlearn — Espace privé bibliothèque</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="bg-orb orb-1"></div><div class="bg-orb orb-2"></div><div class="bg-orb orb-3"></div>
+    <div class="page-wrapper">
+        <header class="site-header">
+            <a class="brand" href="index.html"><span class="brand-mark"><i class="fa-solid fa-layer-group"></i></span><span>Bibliothèque Cleverlearn</span></a>
+            <nav class="header-nav"><a href="index.html">Bibliothèque</a></nav>
+            <a class="btn btn-secondary" href="index.html"><i class="fa-solid fa-arrow-left"></i>Retour</a>
+        </header>
+
+        <section class="hero hero-compact glass-panel" style="grid-template-columns:1fr">
+            <div>
+                <span class="badge"><span class="badge-dot"></span>Accès privé</span>
+                <h1>Espace privé <span class="gradient-text">Cleverlearn.</span></h1>
+                <p class="hero-subtitle">Générez des liens d’accès personnalisés, suivez les interactions et consultez les demandes parcours.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div id="adminLock" class="admin-lock glass-panel">
+                <div class="section-eyebrow">Accès protégé</div>
+                <h2>Entrer le code sales</h2>
+                <p>Entrez votre code d'accès pour continuer.</p>
+                <form id="loginForm" class="request-form" style="max-width:420px;margin-top:1rem">
+                    <input id="adminCode" class="input" type="password" placeholder="Code d'accès" required>
+                    <button class="btn btn-primary" type="submit"><i class="fa-solid fa-unlock"></i>Accéder</button>
+                    <div id="loginNotice" class="notice">Code incorrect.</div>
+                </form>
+            </div>
+
+            <div id="adminContent" class="admin-content glass-panel">
+                <div class="admin-tabs" role="tablist">
+                    <button class="tab-btn active" data-tab="keys" type="button"><i class="fa-solid fa-key"></i>Clés d’accès</button>
+                    <button class="tab-btn" data-tab="logs" type="button"><i class="fa-solid fa-chart-simple"></i>Interactions</button>
+                    <button class="tab-btn" data-tab="requests" type="button"><i class="fa-solid fa-list-check"></i>Demandes parcours</button>
+                </div>
+
+                <div id="tab-keys" class="tab-panel active">
+                    <div class="admin-grid">
+                        <div class="glass-panel" style="padding:1.3rem">
+                            <div class="section-eyebrow">Clés d’accès</div>
+                            <h2>Créer un lien personnalisé</h2>
+                            <p class="small-muted">Renseignez un ID lisible : nom école, prospect, campagne ou interlocuteur.</p>
+                            <form id="keyForm" class="request-form" style="margin-top:1rem">
+                                <input id="accessIdInput" class="input" placeholder="Ex : supbiotech-mai-2026" required>
+                                <button class="btn btn-primary" type="submit"><i class="fa-solid fa-key"></i>Générer la clé</button>
+                            </form>
+                            <div id="generatedLink" class="generated-link" style="margin-top:1rem"></div>
+                        </div>
+                        <div class="glass-panel" style="padding:1.3rem">
+                            <div class="results-head">
+                                <div><div class="section-eyebrow">Liens créés</div><h2>Historique des clés</h2></div>
+                                <button id="clearKeys" class="btn btn-ghost" type="button"><i class="fa-solid fa-trash"></i>Vider</button>
+                            </div>
+                            <div class="table-wrap"><table><thead><tr><th>Date</th><th>ID</th><th>Clé</th><th>Accès</th><th>Dernière interaction</th><th>Lien</th></tr></thead><tbody id="keysBody"></tbody></table></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="tab-logs" class="tab-panel">
+                    <div class="results-head">
+                        <div><div class="section-eyebrow">Tracking</div><h2>Journal des interactions</h2></div>
+                        <div class="filter-actions">
+                            <input id="logKeyFilter" class="input compact-input" placeholder="Filtrer par clé ou ID">
+                            <button id="exportLogsCsv" class="btn btn-secondary" type="button"><i class="fa-solid fa-file-csv"></i>Exporter interactions</button>
+                            <button id="clearLogs" class="btn btn-ghost" type="button"><i class="fa-solid fa-trash"></i>Vider</button>
+                        </div>
+                    </div>
+                    <div class="table-wrap"><table><thead><tr><th>Timestamp</th><th>Clé</th><th>ID</th><th>Événement</th><th>Détails</th></tr></thead><tbody id="logsBody"></tbody></table></div>
+                    <div id="emptyLogs" class="empty-state">Aucune interaction enregistrée pour l'instant.</div>
+                </div>
+
+                <div id="tab-requests" class="tab-panel">
+                    <div class="results-head">
+                        <div><div class="section-eyebrow">Demandes enregistrées</div><h2>Demandes parcours</h2></div>
+                        <div class="filter-actions">
+                            <button id="exportRequestsCsv" class="btn btn-secondary" type="button"><i class="fa-solid fa-file-csv"></i>Exporter demandes</button>
+                            <button id="clearRequests" class="btn btn-ghost" type="button"><i class="fa-solid fa-trash"></i>Vider</button>
+                        </div>
+                    </div>
+                    <div class="table-wrap"><table><thead><tr><th>Date</th><th>ID</th><th>Nom école</th><th>Nb parcours</th></tr></thead><tbody id="requestsBody"></tbody></table></div>
+                    <div id="emptyRequests" class="empty-state">Aucune demande enregistrée pour l'instant.</div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="site-footer">© 2026 Cleverlearn — Espace privé.</footer>
+    </div>
+    <div id="requestModal" class="modal" aria-hidden="true">
+        <div class="modal-card glass-panel">
+            <div class="modal-head">
+                <div><div class="section-eyebrow">Détail demande</div><h2 id="requestModalTitle">Demande parcours</h2></div>
+                <button id="closeRequestModal" class="icon-btn" type="button" aria-label="Fermer"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="requestModalBody" class="request-detail"></div>
+        </div>
+    </div>
+    <script src="scripts/admin.js"></script>
+</body>
+</html>
